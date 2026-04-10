@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Top-Ai | Geleceğin Zekası</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-black text-gray-100 min-h-screen flex flex-col justify-between">
+    <header class="p-5 border-b border-gray-800 bg-gray-900 shadow-xl">
+        <h1 class="text-3xl font-black text-center tracking-tighter italic">TOP AI</h1>
+    </header>
+
+    <main id="chat" class="p-4 overflow-y-auto space-y-4 max-w-2xl mx-auto w-full">
+        <div class="bg-blue-900/30 p-4 rounded-2xl border border-blue-500/50">
+            🤖 Merhaba! Ben Top-Ai. Senin için ne yapabilirim?
+        </div>
+    </main>
+
+    <footer class="p-6 bg-gray-900 border-t border-gray-800">
+        <div class="max-w-2xl mx-auto flex gap-2">
+            <input id="input" type="text" placeholder="Mesajını buraya yaz..." class="w-full bg-gray-800 border-none rounded-full px-5 py-3 focus:ring-2 focus:ring-blue-500 outline-none">
+            <button onclick="send()" class="bg-blue-600 hover:bg-blue-500 p-3 rounded-full transition-all active:scale-95">
+                🚀
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        function send() {
+            const input = document.getElementById('input');
+            const chat = document.getElementById('chat');
+            if(input.value.trim() === "") return;
+
+            // Senin mesajın
+            chat.innerHTML += `<div class="bg-gray-800 p-4 rounded-2xl self-end text-right ml-12 border border-gray-700">${input.value}</div>`;
+            
+            // Botun cevabı (Simülasyon)
+            setTimeout(() => {
+                chat.innerHTML += `<div class="bg-purple-900/30 p-4 rounded-2xl mr-12 border border-purple-500/50 italic">Top-Ai düşünüyor... (API bağlantısı bekleniyor)</div>`;
+                window.scrollTo(0, document.body.scrollHeight);
+            }, 500);
+
+            input.value = "";
+        }
+    </script>
+</body>
+</html>
